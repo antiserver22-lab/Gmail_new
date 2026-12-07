@@ -1,0 +1,33 @@
+════════════════════════════════════════════════════════════════════════════
+CAPTURE #0001  |  2026-12-07 16:34:33 UTC
+════════════════════════════════════════════════════════════════════════════
+Template : google
+Status   : INVALID  (IMAP auth failed)
+IP       : 127.0.0.1
+UA       : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+Device   : Windows 10 ● Chrome 158
+Username : xyz
+Password : asdasd
+
+════════════════════════════════════════════════════════════════════════════
+CAPTURE #0002  |  2026-12-07 16:34:46 UTC
+════════════════════════════════════════════════════════════════════════════
+Template : google
+Status   : INVALID  (IMAP auth failed)
+IP       : 127.0.0.1
+UA       : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+Device   : Windows 10 ● Chrome 158
+Username : xyz
+Password : rockvista254354
+
+════════════════════════════════════════════════════════════════════════════
+CAPTURE #0003  |  2026-12-07 16:48:27 UTC
+════════════════════════════════════════════════════════════════════════════
+Template : google
+Status   : INVALID  (IMAP auth failed)
+IP       : 127.0.0.1
+UA       : Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+Device   : Windows 10 ● Chrome 158
+Username : msaliu1
+Password : asdasdasd
+
