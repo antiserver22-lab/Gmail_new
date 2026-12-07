@@ -5,6 +5,8 @@ description = "Python template server"
 [build]
 builder = "https://wasmer.io/wasmer/python"
 
-[command.run]
+[[command]]
+name = "run"
+module = "python3"
 runner = "https://wasmer.io/wasmer/python"
-module = "index.py"
+args = ["index.py"]
