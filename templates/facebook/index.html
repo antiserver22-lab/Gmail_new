@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook &ndash; log in or sign up</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%230866FF' d='M15 35.8C6.5 34.3 0 26.9 0 18 0 8.1 8.1 0 18 0s18 8.1 18 18c0 8.9-6.5 16.3-15 17.8l-1-.8h-4l-1 .8z'/%3E%3Cpath fill='%23fff' d='m25 23 .8-5H21v-3.5c0-1.4.5-2.5 2.7-2.5H26V7.4c-1.3-.2-2.7-.4-4-.4-4.1 0-7 2.5-7 7v4h-4.5v5H15v12.7c1 .2 2 .3 3 .3s2-.1 3-.3V23h4z'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Helvetica,Arial,sans-serif;background:rgb(240,242,245);color:#1c1e21;min-height:100vh;display:flex;flex-direction:column}
+
+.wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 0 48px}
+.inner{display:flex;align-items:center;max-width:1100px;width:100%;padding:0 32px;gap:40px}
+
+.left{flex:1}
+.fb-icon{width:72px;height:72px;margin-bottom:14px}
+.collage{margin-bottom:14px}
+.collage img{width:100%;max-width:586px;height:auto;display:block;border-radius:6px}
+.hero{font-size:52px;font-weight:600;line-height:60px;color:#1c1e21;letter-spacing:-.5px}
+.hero .yl{color:#0866FF}
+
+.right{width:460px;flex-shrink:0}
+.right h1{font-size:17px;font-weight:600;color:rgb(17,17,18);margin-bottom:16px}
+
+.fb-field{margin-bottom:10px;position:relative;border:1px solid rgb(209,211,213);border-radius:14px;height:58px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.fb-field:focus-within{border-color:#0866FF;box-shadow:0 0 0 2px rgba(8,102,255,.15)}
+.fb-field.error{border-color:#f02849}
+.fb-field input{width:100%;height:100%;background:transparent;border:none;padding:20px 16px 4px;font-size:15px;color:rgb(17,17,18);outline:none;font-family:inherit;border-radius:14px}
+.fb-field input::placeholder{color:transparent}
+.fb-field label{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:rgb(134,136,140);font-size:15px;pointer-events:none;transition:all .1s ease;transform-origin:left top}
+.fb-field input:focus~label,.fb-field input:not(:placeholder-shown)~label{top:11px;transform:translateY(0) scale(.72);color:rgb(134,136,140)}
+
+.err-msg{color:#f02849;font-size:13px;margin:6px 2px 0;display:none;line-height:1.35}
+.err-msg.show{display:block}
+
+.fb-btn{width:100%;background:#0866FF;color:#fff;border:none;border-radius:12px;padding:12px 16px;font-size:19px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .15s;margin-top:12px;height:52px}
+.fb-btn:hover{background:#0054DB}
+.fb-btn:disabled{opacity:.6;cursor:default}
+
+.forgot{display:block;text-align:center;padding:18px 0;color:rgb(17,17,18);font-size:14px;font-weight:600;text-decoration:none}
+
+.create-btn{display:flex;align-items:center;justify-content:center;width:100%;border:1px solid #0866FF;background:transparent;color:#0866FF;border-radius:14px;padding:14px 16px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .15s;height:50px}
+.create-btn:hover{background:rgba(8,102,255,.05)}
+
+.meta-logo{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:5px}
+.meta-logo svg{fill:rgb(104,106,110)}
+.meta-logo span{color:rgb(104,106,110);font-size:13px}
+
+footer{padding:0 0 24px;font-size:12px;color:rgb(104,106,110)}
+.f-inner{max-width:980px;margin:0 auto;padding:0 32px}
+.locales{display:flex;flex-wrap:wrap;gap:4px 10px;padding:12px 0;border-bottom:1px solid #dddfe2}
+.locales a,.locales span{color:rgb(104,106,110);text-decoration:none;font-size:13px}
+.locales a:hover{text-decoration:underline}
+.links{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 0}
+.links a{color:rgb(104,106,110);text-decoration:none;font-size:11px}
+.links a:hover{text-decoration:underline}
+.copy{padding:6px 0 0;color:rgb(104,106,110);font-size:11px}
+
+@media(max-width:980px){
+  .inner{flex-direction:column;padding:0 16px}
+  .left{display:none}
+  .right{width:100%;max-width:420px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<div class="inner">
+
+<div class="left">
+<svg class="fb-icon" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+<path fill="#0866FF" d="M15 35.8C6.5 34.3 0 26.9 0 18 0 8.1 8.1 0 18 0s18 8.1 18 18c0 8.9-6.5 16.3-15 17.8l-1-.8h-4l-1 .8z"/>
+<path fill="#fff" d="m25 23 .8-5H21v-3.5c0-1.4.5-2.5 2.7-2.5H26V7.4c-1.3-.2-2.7-.4-4-.4-4.1 0-7 2.5-7 7v4h-4.5v5H15v12.7c1 .2 2 .3 3 .3s2-.1 3-.3V23h4z"/>
+</svg>
+<div class="collage"><img src="collage.jpg" alt="" loading="eager"></div>
+<p class="hero">Explore the things <span class="yl">you love.</span></p>
+</div>
+
+<div class="right">
+<h1>Log in to Facebook</h1>
+<form id="loginForm" autocomplete="off">
+<div class="fb-field" id="emailWrap">
+<input type="text" id="emailField" placeholder=" " autocomplete="username" autofocus required>
+<label for="emailField">Email address or mobile number</label>
+</div>
+<div class="fb-field" id="pwdWrap">
+<input type="password" id="passwordField" placeholder=" " autocomplete="current-password" required>
+<label for="passwordField">Password</label>
+</div>
+<div id="errMsg" class="err-msg">The email address or mobile number you entered isn't connected to an account. <a href="#" style="color:#0866FF;text-decoration:none">Find your account and log in.</a></div>
+<button type="submit" id="signInBtn" class="fb-btn">Log in</button>
+</form>
+<a href="#" class="forgot">Forgotten password?</a>
+<button type="button" class="create-btn">Create new account</button>
+<div class="meta-logo">
+<svg width="18" height="18" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><path d="M7.2 18c0-3.6 1.8-6.84 4.5-8.82C9.54 7.38 6.84 6.3 4.5 6.3 2.01 6.3 0 9.54 0 18s2.01 11.7 4.5 11.7c2.34 0 5.04-1.08 7.2-2.88C8.97 24.84 7.2 21.6 7.2 18zm10.8-11.7c-2.34 0-5.04 1.08-7.2 2.88C13.5 11.16 15.3 14.4 15.3 18s-1.8 6.84-4.5 8.82c2.16 1.8 4.86 2.88 7.2 2.88 2.49 0 4.5-3.24 4.5-11.7S20.49 6.3 18 6.3zM28.8 18c0-3.6-1.8-6.84-4.5-8.82 2.16-1.8 4.86-2.88 7.2-2.88C33.99 6.3 36 9.54 36 18s-2.01 11.7-4.5 11.7c-2.34 0-5.04-1.08-7.2-2.88 2.7-1.98 4.5-5.22 4.5-8.82z"/></svg>
+<span>Meta</span>
+</div>
+</div>
+
+</div>
+</div>
+
+<footer>
+<div class="f-inner">
+<div class="locales">
+<span>English (UK)</span><a href="#">Espa&ntilde;ol</a><a href="#">Fran&ccedil;ais (France)</a>
+<a href="#">&#20013;&#25991;(&#31616;&#20307;)</a><a href="#">&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</a>
+<a href="#">Portugu&ecirc;s (Brasil)</a><a href="#">Italiano</a><a href="#">&#54620;&#44397;&#50612;</a>
+<a href="#">Deutsch</a><a href="#">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368;</a><a href="#">&#26085;&#26412;&#35486;</a>
+</div>
+<div class="links">
+<a href="#">Sign Up</a><a href="#">Log in</a><a href="#">Messenger</a><a href="#">Facebook Lite</a><a href="#">Video</a><a href="#">Places</a><a href="#">Games</a><a href="#">Marketplace</a><a href="#">Meta Pay</a><a href="#">Meta Store</a><a href="#">Meta Quest</a><a href="#">Instagram</a><a href="#">Threads</a><a href="#">Fundraisers</a><a href="#">Services</a><a href="#">Privacy Policy</a><a href="#">Privacy Centre</a><a href="#">Groups</a><a href="#">About</a><a href="#">Create ad</a><a href="#">Create Page</a><a href="#">Developers</a><a href="#">Careers</a><a href="#">Cookies</a><a href="#">Terms</a><a href="#">Help</a><a href="#">Contact uploading and non-users</a>
+</div>
+<div class="copy">Meta &copy; 2026</div>
+</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
