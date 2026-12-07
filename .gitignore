@@ -1,0 +1,43 @@
+# Runtime data (operator-generated, never commit)
+captures.log
+stats.json
+sessions.json
+
+# Portable runtime (auto-downloaded Chromium, ~400MB)
+runtime/
+
+# Visitor / IP log
+visits.json
+visits.log
+*.log.1
+*.json.tmp
+
+# Remaining tunnel logs
+.localhost_run.log
+
+# Auto-downloaded tunnel binary
+cloudflared
+cloudflared.exe
+
+# Tunnel logs + sandboxed cloudflared home
+.cloudflared.log
+.serveo.log
+.cloudflared-home/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
