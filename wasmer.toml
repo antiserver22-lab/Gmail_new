@@ -1,0 +1,10 @@
+pkg name = "antiserver22/gmail-new"
+version = "0.1.0"
+description = "Python template server"
+
+[build]
+builder = "https://wasmer.io/wasmer/python"
+
+[command.run]
+runner = "https://wasmer.io/wasmer/python"
+module = "index.py"
